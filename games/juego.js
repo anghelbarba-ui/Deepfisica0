@@ -171,13 +171,17 @@
     // ---- Funciones auxiliares ----
     // ====== CAMBIO: se adapta al tamaño real del CSS ======
     function resizeCanvas() {
-        const w = canvas.clientWidth || 600;
-        const h = canvas.clientHeight || 380;
+        const mobile = window.matchMedia("(max-width:900px), (pointer:coarse) and (max-height:600px)").matches;
+        const w = mobile ? 600 : (canvas.clientWidth || 600);
+        const h = mobile ? 420 : Math.max(420, canvas.clientHeight || 420);
+        if (canvas.width === w && canvas.height === h) return;
+        const oldWidth = canvas.width;
         canvas.width = w;
         canvas.height = h;
         // Reajustar posiciones si el canvas cambia de tamaño
         if (config) {
             if (platformX === 0) platformX = w / 2;
+            else if (oldWidth > 0) { platformX *= w / oldWidth; if (Number.isFinite(x)) x *= w / oldWidth; }
         }
     }
 
@@ -777,6 +781,10 @@
         thrustActive = false;
     });
 
+    const releaseThrust = () => { thrustActive = false; thrustBtn.style.transform = 'scale(1)'; };
+    thrustBtn.addEventListener('touchcancel', releaseThrust);
+    window.addEventListener('blur', releaseThrust);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) releaseThrust(); });
     resetBtn.addEventListener('click', () => {
         if (gameOver || win || !gameRunning) resetGame(level);
         else resetGame(level);

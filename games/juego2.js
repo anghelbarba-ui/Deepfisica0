@@ -578,6 +578,7 @@
         const off = (e) => { e.preventDefault(); teclas[key] = false; };
         btn.addEventListener('touchstart', on,  { passive: false });
         btn.addEventListener('touchend',   off, { passive: false });
+        btn.addEventListener('touchcancel', off, { passive: false });
         btn.addEventListener('mousedown',  on);
         btn.addEventListener('mouseup',    off);
         btn.addEventListener('mouseleave', off);
@@ -586,8 +587,10 @@
     bindHold(btnDer, 'ArrowRight');
     bindHold(btnSaltar, ' ');
 
+    window.addEventListener('blur', () => Object.keys(teclas).forEach(k => teclas[k] = false));
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
+            Object.keys(teclas).forEach(k => teclas[k] = false);
             juegoActivo = false;
         } else if (!pausado && pantallaJuego.classList.contains('activa')) {
             juegoActivo = true;
@@ -595,7 +598,7 @@
         }
     });
 
-    dibujar();
+    // El primer dibujo se realiza después de cargar el nivel.
 
     console.log('⚡ Juego "Fuerza en Acción" cargado correctamente');
 })();

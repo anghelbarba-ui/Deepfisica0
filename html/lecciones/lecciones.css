@@ -701,3 +701,8 @@ body.leccion-page { padding: 0; overflow-x: hidden; }
     .intro-box h1 { font-size: 1.8rem; }
     .resultado-box h2 { font-size: 1.6rem; }
 }
+@media(max-width:900px){
+ .leccion-wrapper,.lecciones-container{width:100%;min-width:0;padding:12px;}.leccion-topbar{flex-wrap:wrap;gap:10px;}.leccion-nombre{min-width:0;overflow-wrap:anywhere;}
+ .intro-box,.slide-container,.resultado-box{max-width:100%;overflow-wrap:anywhere;}.slide-container{min-height:0;}
+ .btn-nav,.btn-volver,.opcion-btn{min-height:44px;white-space:normal;}.intro-historia{max-height:none;}.intro-datos,.resultado-botones{flex-wrap:wrap;}}
+@media(max-width:480px){.lecciones-container{padding:4px;}.slide-container{padding:14px;}.intro-box{padding:18px 12px;}}

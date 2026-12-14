@@ -677,7 +677,7 @@
     // CONTROLES
     // ============================================================
     function setControl(nombre, valor) {
-        if (!juegoActivo) return;
+        if (!juegoActivo && valor) return;
         controles[nombre] = valor;
     }
 
@@ -747,12 +747,15 @@
     });
 
     if (btnVolver) btnVolver.addEventListener('click', () => {
-        window.location.href = '../html/index.html';
+        window.location.href = '../html/index.html#juegos';
     });
 
     // ============================================================
     // EVENTOS GLOBALES
     // ============================================================
+    const releaseControls = () => Object.keys(controles).forEach(k => controles[k] = false);
+    window.addEventListener('blur', releaseControls);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) releaseControls(); });
     window.addEventListener('resize', resizeCanvas);
     window.addEventListener('beforeunload', () => {
         if (animId) cancelAnimationFrame(animId);
