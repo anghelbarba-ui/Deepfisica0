@@ -556,10 +556,10 @@
     btnReintentar.addEventListener('click', iniciarJuego);
 
     btnVolverIndex.addEventListener('click', () => {
-        window.location.href = 'index.html';
+        window.location.href = '../html/index.html#juegos';
     });
     btnVolverIndexGameOver.addEventListener('click', () => {
-        window.location.href = 'index.html';
+        window.location.href = '../html/index.html#juegos';
     });
 
     document.addEventListener('keydown', (e) => {
